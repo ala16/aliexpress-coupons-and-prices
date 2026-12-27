@@ -1,0 +1,26 @@
+name: Update data
+on:
+  schedule:
+    - cron: '40 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download today's files
+        run: |
+          for file in README.md coupons.csv brand-prices.csv product-type-prices.csv price-drops.csv; do
+            curl --fail --silent --show-error --location --retry 3 --output "$file.new" "https://newestcoupons.com/open-data/$file"
+            test "$(wc -c < "$file.new")" -gt 40
+            mv "$file.new" "$file"
+          done
+      - name: Commit changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || { git commit -m "Update data $(date -u +%F)" && git push; }
