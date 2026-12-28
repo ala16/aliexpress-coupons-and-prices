@@ -1,0 +1,32 @@
+name: Render Pins
+on:
+  schedule:
+    - cron: '20 11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the published Pins branch
+        run: |
+          mkdir out
+          git fetch --depth 1 origin pins && git archive FETCH_HEAD | tar -x -C out || echo "First run"
+      - name: Render the images and feeds
+        run: |
+          command -v convert > /dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq imagemagick; }
+          fc-list | grep -qi liberation || { sudo apt-get update -qq; sudo apt-get install -y -qq fonts-liberation; }
+          curl --fail --silent --show-error --location --retry 3 --output /tmp/pins.json "https://newestcoupons.com/open-data/pins.json"
+          node scripts/render-pins.mjs /tmp/pins.json out "https://raw.githubusercontent.com/${{ github.repository }}/pins/"
+      - name: Publish (one commit, so old images do not pile up)
+        run: |
+          cd out
+          git init -q -b pins
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -q -m "Pins $(date -u +%F)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pins
