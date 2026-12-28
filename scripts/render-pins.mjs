@@ -31,6 +31,8 @@ footer{display:flex;justify-content:space-between;align-items:center;height:210p
 // Seller photos often carry banners and codes: count the words on each candidate and keep the plainest photo.
 const wordsOn = file => execFileSync('tesseract', [file, '-', '--psm', '11'], { stdio: ['ignore', 'pipe', 'ignore'], timeout: 60000 }).toString().split(/\s+/).filter(w => /[a-z0-9]{2,}/i.test(w)).length;
 const MAX_WORDS = 14;
+// Listings whose photo shows another brand's logo. The title does not say so, so they are added by hand (listing id).
+const BLOCKED = ['3256811863267103'];
 
 const tmp = fs.mkdtempSync('/tmp/pins-');
 for (const pin of pins) {
@@ -40,6 +42,7 @@ for (const pin of pins) {
     for (const [i, slot] of pin.slots.entries()) {
       let best = null;
       for (const [j, item] of slot.entries()) {
+        if (BLOCKED.some(id => item.slug.endsWith('-' + id))) continue;
         const r = await fetch(item.image, { signal: AbortSignal.timeout(20000) }).catch(() => null);
         if (!r?.ok || !/^image\//.test(r.headers.get('content-type') || '')) continue;
         const file = path.join(tmp, `${pin.key}-${i}-${j}`);
