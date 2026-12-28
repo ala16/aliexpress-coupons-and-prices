@@ -33,7 +33,7 @@ const MAX_WORDS = 14;
 
 const tmp = fs.mkdtempSync('/tmp/pins-');
 for (const pin of pins) {
-  if (!/^[a-z0-9-]+$/.test(pin.key) || index.some(x => x.key === pin.key)) continue;
+  if (!/^[a-z0-9-]+$/.test(pin.key)) continue;
   try {
     const chosen = [];
     for (const [i, slot] of pin.slots.entries()) {
@@ -57,6 +57,7 @@ for (const pin of pins) {
     fs.writeFileSync(page, html(pin));
     execFileSync(chrome, ['--headless=new', '--no-sandbox', '--hide-scrollbars', '--allow-file-access-from-files', '--window-size=1000,1500', `--screenshot=${png}`, 'file://' + page], { stdio: 'ignore', timeout: 60000 });
     execFileSync('convert', [png, '-crop', '1000x1500+0+0', '+repage', '-quality', '84', jpg]);
+    index = index.filter(x => x.key !== pin.key); // a second run on the same day replaces the Pin
     index.push({ key: pin.key, day, feed: pin.feed, title: pin.title, description: pin.description, link: pin.link, bytes: fs.statSync(jpg).size });
     console.log('rendered', pin.key);
   } catch (error) { console.warn('skipped', pin.key, error.message); }
