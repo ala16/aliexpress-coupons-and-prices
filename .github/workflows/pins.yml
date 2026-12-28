@@ -1,7 +1,8 @@
 name: Render Pins
 on:
   schedule:
-    - cron: '20 11 * * *'
+    - cron: '23 11 * * *'
+    - cron: '47 14 * * *' # GitHub can delay or drop a scheduled run; a second run only replaces the day's Pins
   workflow_dispatch:
     inputs:
       source:
