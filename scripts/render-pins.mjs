@@ -1,4 +1,4 @@
-// Turns the day's idea list from newestcoupons.com into vertical 1000x1500 images and two RSS feeds.
+// Turns the day's Pin plan from newestcoupons.com into vertical 1000x1500 images and RSS feeds.
 // Output goes to the folder given as the second argument, which already holds the last days' images.
 // Usage: node scripts/render-pins.mjs pins.json out <base URL of the images>
 import fs from 'node:fs';
@@ -6,7 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const [specFile, out, base] = process.argv.slice(2);
-const KEEP_DAYS = 10;
+const KEEP_DAYS = 4;
 const chrome = process.env.CHROME || 'google-chrome';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const { day, pins } = JSON.parse(fs.readFileSync(specFile, 'utf8'));
@@ -15,13 +15,14 @@ fs.mkdirSync(out, { recursive: true });
 const indexFile = path.join(out, 'index.json');
 let index = fs.existsSync(indexFile) ? JSON.parse(fs.readFileSync(indexFile, 'utf8')) : [];
 
-const COLORS = { valentines: ['#fbe9e7', '#8e1b2f'], ideas: ['#eef1ea', '#24382c'] };
+const COLORS = { valentines: ['#fbe9e7', '#8e1b2f'], ideas: ['#eef1ea', '#24382c'], gifts: ['#fdf1e3', '#7a2e12'], tech: ['#e9eef6', '#1b2f52'], home: ['#f1ede6', '#3f3428'], style: ['#f6ebf0', '#5a2140'], pets: ['#e8f3f0', '#17463d'] };
+const CHANNELS = { valentines: "Valentine's Day gifts", ideas: 'Shopping ideas', gifts: 'Gift ideas', tech: 'Tech gadgets', home: 'Home and kitchen finds', style: 'Fashion and jewelry', pets: 'Pet finds' };
 const html = pin => {
-  const [bg, ink] = COLORS[pin.feed] || COLORS.ideas;
+  const [bg, ink] = COLORS[pin.feed] || COLORS.ideas, single = pin.files.length === 1;
   return `<!doctype html><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}body{width:1000px;height:1500px;background:${bg};color:${ink};font-family:"Liberation Sans",Arial,sans-serif;padding:56px 44px 0;overflow:hidden}
 h1{font:700 ${pin.heading.length > 32 ? 80 : 92}px/1.04 "Liberation Serif",Georgia,serif;height:290px;display:flex;align-items:center;text-wrap:balance}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:20px}.g div{height:446px;border-radius:26px;background:#fff center/cover no-repeat}
+.g{display:grid;grid-template-columns:${single ? '1fr' : '1fr 1fr'};gap:20px}.g div{height:${single ? 912 : 446}px;border-radius:26px;background:#fff center/cover no-repeat}
 footer{display:flex;justify-content:space-between;align-items:center;height:210px;font-size:36px}footer b{font-size:40px}</style>
 <h1><span>${esc(pin.heading)}</span></h1><div class="g">${pin.files.map(f => `<div style="background-image:url('${f}')"></div>`).join('')}</div>
 <footer><span>${esc(pin.note)}</span><b>newestcoupons.com</b></footer>`;
@@ -52,7 +53,16 @@ for (const pin of pins) {
     }
     pin.files = chosen.map(c => 'file://' + c.file);
     pin.note = `Rated ${Math.min(...chosen.map(c => c.rating)).toFixed(1)}+ by buyers`;
-    pin.description = `${pin.intro} In this Pin: ${chosen.map(c => c.name).join('; ')}`.slice(0, 380) + '. See current prices in USD and coupon codes on Newest Coupons. Affiliate links: we may earn a commission.';
+    const one = chosen[0], end = '. See the current price in USD and coupon codes on Newest Coupons. Affiliate link: we may earn a commission.';
+    if (pin.link) { // a collage: the link names the pictured products, and the page shows them first
+      pin.link += `&items=${chosen.map(c => c.slug).join(',')}`;
+      pin.description = `${pin.intro} In this Pin: ${chosen.map(c => c.name).join('; ')}`.slice(0, 380) + end;
+    } else { // one product
+      pin.link = one.link;
+      pin.title = one.name;
+      pin.note = `Rated ${one.rating}/5 · ${one.orders.toLocaleString('en-US')} sold`;
+      pin.description = `${pin.intro}: ${one.name}. Rated ${one.rating}/5 by buyers with ${one.orders.toLocaleString('en-US')} orders when listed`.slice(0, 380) + end;
+    }
     const page = path.join(tmp, pin.key + '.html'), png = path.join(tmp, pin.key + '.png'), jpg = path.join(out, pin.key + '.jpg');
     fs.writeFileSync(page, html(pin));
     execFileSync(chrome, ['--headless=new', '--no-sandbox', '--hide-scrollbars', '--allow-file-access-from-files', '--window-size=1000,1500', `--screenshot=${png}`, 'file://' + page], { stdio: 'ignore', timeout: 60000 });
@@ -68,7 +78,7 @@ for (const old of index.filter(x => x.day < oldest)) fs.rmSync(path.join(out, ol
 index = index.filter(x => x.day >= oldest);
 if (!index.length) throw new Error('No pins');
 fs.writeFileSync(indexFile, JSON.stringify(index, null, 1));
-for (const feed of ['valentines', 'ideas']) {
+for (const feed of Object.keys(CHANNELS)) {
   const items = index.filter(x => x.feed === feed).sort((a, b) => b.key.localeCompare(a.key));
-  fs.writeFileSync(path.join(out, feed + '.xml'), `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${feed === 'ideas' ? 'Shopping ideas' : "Valentine's Day gifts"} | Newest Coupons</title><link>https://newestcoupons.com/</link><description>Ideas from AliExpress, chosen by rating and orders.</description><language>en</language>${items.map(x => `<item><title>${esc(x.title)}</title><link>${esc(x.link)}</link><guid>${esc(x.link)}</guid><pubDate>${new Date(x.day + 'T11:00:00Z').toUTCString()}</pubDate><description>${esc(x.description)}</description><enclosure url="${esc(base + x.key)}.jpg" type="image/jpeg" length="${x.bytes}"/></item>`).join('')}</channel></rss>`);
+  fs.writeFileSync(path.join(out, feed + '.xml'), `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${CHANNELS[feed]} | Newest Coupons</title><link>https://newestcoupons.com/</link><description>Ideas from AliExpress, chosen by rating and orders.</description><language>en</language>${items.map(x => `<item><title>${esc(x.title)}</title><link>${esc(x.link)}</link><guid>${esc(x.link)}</guid><pubDate>${new Date(x.day + 'T11:00:00Z').toUTCString()}</pubDate><description>${esc(x.description)}</description><enclosure url="${esc(base + x.key)}.jpg" type="image/jpeg" length="${x.bytes}"/></item>`).join('')}</channel></rss>`);
 }
