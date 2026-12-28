@@ -27,18 +27,32 @@ footer{display:flex;justify-content:space-between;align-items:center;height:210p
 <footer><span>${esc(pin.note)}</span><b>newestcoupons.com</b></footer>`;
 };
 
+// Seller photos often carry banners and codes: count the words on each candidate and keep the plainest photo.
+const wordsOn = file => execFileSync('tesseract', [file, '-', '--psm', '11'], { stdio: ['ignore', 'pipe', 'ignore'], timeout: 60000 }).toString().split(/\s+/).filter(w => /[a-z0-9]{2,}/i.test(w)).length;
+const MAX_WORDS = 14;
+
 const tmp = fs.mkdtempSync('/tmp/pins-');
 for (const pin of pins) {
   if (!/^[a-z0-9-]+$/.test(pin.key) || index.some(x => x.key === pin.key)) continue;
   try {
-    pin.files = [];
-    for (const [i, url] of pin.images.entries()) {
-      const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
-      if (!r.ok || !/^image\//.test(r.headers.get('content-type') || '')) throw new Error(`image ${r.status} ${url}`);
-      const file = path.join(tmp, `${pin.key}-${i}`);
-      fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
-      pin.files.push('file://' + file);
+    const chosen = [];
+    for (const [i, slot] of pin.slots.entries()) {
+      let best = null;
+      for (const [j, item] of slot.entries()) {
+        const r = await fetch(item.image, { signal: AbortSignal.timeout(20000) }).catch(() => null);
+        if (!r?.ok || !/^image\//.test(r.headers.get('content-type') || '')) continue;
+        const file = path.join(tmp, `${pin.key}-${i}-${j}`);
+        fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
+        const words = wordsOn(file);
+        if (!best || words < best.words) best = { ...item, file, words };
+        if (words <= 1) break;
+      }
+      if (!best || best.words > MAX_WORDS) throw new Error('no plain photo for place ' + (i + 1));
+      chosen.push(best);
     }
+    pin.files = chosen.map(c => 'file://' + c.file);
+    pin.note = `Rated ${Math.min(...chosen.map(c => c.rating)).toFixed(1)}+ by buyers`;
+    pin.description = `${pin.intro} In this Pin: ${chosen.map(c => c.name).join('; ')}`.slice(0, 380) + '. See current prices in USD and coupon codes on Newest Coupons. Affiliate links: we may earn a commission.';
     const page = path.join(tmp, pin.key + '.html'), png = path.join(tmp, pin.key + '.png'), jpg = path.join(out, pin.key + '.jpg');
     fs.writeFileSync(page, html(pin));
     execFileSync(chrome, ['--headless=new', '--no-sandbox', '--hide-scrollbars', '--allow-file-access-from-files', '--window-size=1000,1500', `--screenshot=${png}`, 'file://' + page], { stdio: 'ignore', timeout: 60000 });

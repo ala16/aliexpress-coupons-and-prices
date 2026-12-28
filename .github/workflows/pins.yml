@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '20 11 * * *'
   workflow_dispatch:
+    inputs:
+      source:
+        description: Address of the pins.json to render
+        default: https://newestcoupons.com/open-data/pins.json
 permissions:
   contents: write
 jobs:
@@ -16,10 +20,11 @@ jobs:
           mkdir out
           git fetch --depth 1 origin pins && git archive FETCH_HEAD | tar -x -C out || echo "First run"
       - name: Render the images and feeds
+        env:
+          SOURCE: ${{ inputs.source || 'https://newestcoupons.com/open-data/pins.json' }}
         run: |
-          command -v convert > /dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq imagemagick; }
-          fc-list | grep -qi liberation || { sudo apt-get update -qq; sudo apt-get install -y -qq fonts-liberation; }
-          curl --fail --silent --show-error --location --retry 3 --output /tmp/pins.json "https://newestcoupons.com/open-data/pins.json"
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick fonts-liberation tesseract-ocr > /dev/null
+          curl --fail --silent --show-error --location --retry 3 --output /tmp/pins.json "$SOURCE"
           node scripts/render-pins.mjs /tmp/pins.json out "https://raw.githubusercontent.com/${{ github.repository }}/pins/"
       - name: Publish (one commit, so old images do not pile up)
         run: |
