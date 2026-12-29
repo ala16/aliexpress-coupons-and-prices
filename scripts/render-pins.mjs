@@ -32,7 +32,7 @@ footer{display:flex;justify-content:space-between;align-items:center;height:210p
 const wordsOn = file => execFileSync('tesseract', [file, '-', '--psm', '11'], { stdio: ['ignore', 'pipe', 'ignore'], timeout: 60000 }).toString().split(/\s+/).filter(w => /[a-z0-9]{2,}/i.test(w)).length;
 const MAX_WORDS = 14;
 // Listings whose photo shows another brand's logo. The title does not say so, so they are added by hand (listing id).
-const BLOCKED = ['3256811863267103'];
+const BLOCKED = ['3256811863267103', '3256809396105773', '3256808612545043'];
 
 const tmp = fs.mkdtempSync('/tmp/pins-');
 for (const pin of pins) {
