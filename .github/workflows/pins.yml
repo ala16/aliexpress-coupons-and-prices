@@ -1,8 +1,8 @@
 name: Render Pins
 on:
   schedule:
-    - cron: '23 11 * * *'
-    - cron: '47 14 * * *' # GitHub can delay or drop a scheduled run; a second run only replaces the day's Pins
+    # GitHub starts this repository's jobs hours late, so there are several tries; a try stops when the day's Pins exist.
+    - cron: '23 9,11,13,16,19 * * *'
   workflow_dispatch:
     inputs:
       source:
@@ -21,13 +21,17 @@ jobs:
           mkdir out
           git fetch --depth 1 origin pins && git archive FETCH_HEAD | tar -x -C out || echo "First run"
       - name: Render the images and feeds
+        id: render
         env:
           SOURCE: ${{ inputs.source || 'https://newestcoupons.com/open-data/pins.json' }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick fonts-liberation tesseract-ocr > /dev/null
           curl --fail --silent --show-error --location --retry 3 --output /tmp/pins.json "$SOURCE"
+          day=$(node -p 'JSON.parse(require("fs").readFileSync("/tmp/pins.json")).day')
+          if [ "${{ github.event_name }}" = schedule ] && grep -q "\"day\": \"$day\"" out/index.json 2>/dev/null; then echo "Pins for $day exist"; echo done=1 >> "$GITHUB_OUTPUT"; exit 0; fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick fonts-liberation tesseract-ocr > /dev/null
           node scripts/render-pins.mjs /tmp/pins.json out "https://raw.githubusercontent.com/${{ github.repository }}/pins/"
       - name: Publish (one commit, so old images do not pile up)
+        if: steps.render.outputs.done != '1'
         run: |
           cd out
           git init -q -b pins
