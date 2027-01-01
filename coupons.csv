@@ -1,54 +1,79 @@
 country,discount_usd,minimum_spend_usd,customers,expires,url
-United States,2,15,new and existing,2026-12-31,https://newestcoupons.com/coupons/united-states/
+United States,2,15,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,3,29,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
 United States,2,29,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-states/
-United States,5,38,new and existing,2026-12-31,https://newestcoupons.com/coupons/united-states/
-United States,6,59,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-states/
-United States,10,70,new and existing,2026-12-31,https://newestcoupons.com/coupons/united-states/
-United States,9,89,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-states/
-United States,14,100,new and existing,2026-12-31,https://newestcoupons.com/coupons/united-states/
-United States,16,149,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-states/
-United States,23,199,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-states/
-United States,28,200,new and existing,2026-12-31,https://newestcoupons.com/coupons/united-states/
-United States,30,269,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-states/
-United States,40,300,new and existing,2026-12-31,https://newestcoupons.com/coupons/united-states/
-United States,40,369,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-states/
-United States,58,420,new and existing,2026-12-31,https://newestcoupons.com/coupons/united-states/
-United States,50,469,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-states/
-United States,60,599,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-states/
-United States,70,699,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-states/
-United States,3,10,first order,2026-12-31,https://newestcoupons.com/coupons/united-states/
-United States,5,20,first order,2026-12-31,https://newestcoupons.com/coupons/united-states/
-United States,12,80,first order,2026-12-31,https://newestcoupons.com/coupons/united-states/
+United States,5,38,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,6,59,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,9,65,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,9,89,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,13,95,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,16,149,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,23,199,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,30,210,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,30,269,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,43,310,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,40,369,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,58,420,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,50,469,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,60,599,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,70,699,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,3,10,first order,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,5,20,first order,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United States,12,80,first order,2027-01-31,https://newestcoupons.com/coupons/united-states/
+United Kingdom,2,15,new and existing,2027-01-07,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,3,29,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-kingdom/
 United Kingdom,2,29,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-kingdom/
-United Kingdom,6,59,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-kingdom/
-United Kingdom,9,89,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-kingdom/
-United Kingdom,16,149,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-kingdom/
-United Kingdom,23,199,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-kingdom/
-United Kingdom,30,269,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-kingdom/
-United Kingdom,40,369,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-kingdom/
-United Kingdom,50,469,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-kingdom/
-United Kingdom,60,599,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-kingdom/
-United Kingdom,70,699,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,4,30,new and existing,2027-01-07,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,6,59,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,8,65,new and existing,2027-01-07,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,9,89,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,15,120,new and existing,2027-01-07,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,16,149,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,23,199,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,27,215,new and existing,2027-01-07,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,30,269,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,39,319,new and existing,2027-01-07,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,40,369,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,55,449,new and existing,2027-01-07,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,50,469,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,60,599,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-kingdom/
+United Kingdom,70,699,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-kingdom/
+Canada,2,15,new and existing,2027-01-07,https://newestcoupons.com/coupons/canada/
+Canada,3,29,new and existing,2027-01-31,https://newestcoupons.com/coupons/canada/
 Canada,2,29,new and existing,2027-01-01,https://newestcoupons.com/coupons/canada/
-Canada,6,59,new and existing,2027-01-01,https://newestcoupons.com/coupons/canada/
-Canada,9,89,new and existing,2027-01-01,https://newestcoupons.com/coupons/canada/
-Canada,16,149,new and existing,2027-01-01,https://newestcoupons.com/coupons/canada/
-Canada,23,199,new and existing,2027-01-01,https://newestcoupons.com/coupons/canada/
-Canada,30,269,new and existing,2027-01-01,https://newestcoupons.com/coupons/canada/
-Canada,40,369,new and existing,2027-01-01,https://newestcoupons.com/coupons/canada/
-Canada,50,469,new and existing,2027-01-01,https://newestcoupons.com/coupons/canada/
-Canada,60,599,new and existing,2027-01-01,https://newestcoupons.com/coupons/canada/
-Canada,70,699,new and existing,2027-01-01,https://newestcoupons.com/coupons/canada/
+Canada,4,30,new and existing,2027-01-07,https://newestcoupons.com/coupons/canada/
+Canada,6,59,new and existing,2027-01-31,https://newestcoupons.com/coupons/canada/
+Canada,8,65,new and existing,2027-01-07,https://newestcoupons.com/coupons/canada/
+Canada,9,89,new and existing,2027-01-31,https://newestcoupons.com/coupons/canada/
+Canada,15,120,new and existing,2027-01-07,https://newestcoupons.com/coupons/canada/
+Canada,16,149,new and existing,2027-01-31,https://newestcoupons.com/coupons/canada/
+Canada,23,199,new and existing,2027-01-31,https://newestcoupons.com/coupons/canada/
+Canada,27,215,new and existing,2027-01-07,https://newestcoupons.com/coupons/canada/
+Canada,30,269,new and existing,2027-01-31,https://newestcoupons.com/coupons/canada/
+Canada,39,319,new and existing,2027-01-07,https://newestcoupons.com/coupons/canada/
+Canada,40,369,new and existing,2027-01-31,https://newestcoupons.com/coupons/canada/
+Canada,55,449,new and existing,2027-01-07,https://newestcoupons.com/coupons/canada/
+Canada,50,469,new and existing,2027-01-31,https://newestcoupons.com/coupons/canada/
+Canada,60,599,new and existing,2027-01-31,https://newestcoupons.com/coupons/canada/
+Canada,70,699,new and existing,2027-01-31,https://newestcoupons.com/coupons/canada/
+Australia,2,15,new and existing,2027-01-07,https://newestcoupons.com/coupons/australia/
+Australia,3,29,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
 Australia,2,29,new and existing,2027-01-01,https://newestcoupons.com/coupons/australia/
-Australia,6,59,new and existing,2027-01-01,https://newestcoupons.com/coupons/australia/
-Australia,9,89,new and existing,2027-01-01,https://newestcoupons.com/coupons/australia/
-Australia,16,149,new and existing,2027-01-01,https://newestcoupons.com/coupons/australia/
-Australia,23,199,new and existing,2027-01-01,https://newestcoupons.com/coupons/australia/
-Australia,30,269,new and existing,2027-01-01,https://newestcoupons.com/coupons/australia/
-Australia,40,369,new and existing,2027-01-01,https://newestcoupons.com/coupons/australia/
-Australia,50,469,new and existing,2027-01-01,https://newestcoupons.com/coupons/australia/
-Australia,60,599,new and existing,2027-01-01,https://newestcoupons.com/coupons/australia/
-Australia,70,699,new and existing,2027-01-01,https://newestcoupons.com/coupons/australia/
+Australia,4,30,new and existing,2027-01-07,https://newestcoupons.com/coupons/australia/
+Australia,6,59,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
+Australia,8,65,new and existing,2027-01-07,https://newestcoupons.com/coupons/australia/
+Australia,9,89,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
+Australia,15,120,new and existing,2027-01-07,https://newestcoupons.com/coupons/australia/
+Australia,16,149,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
+Australia,23,199,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
+Australia,27,215,new and existing,2027-01-07,https://newestcoupons.com/coupons/australia/
+Australia,30,269,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
+Australia,39,319,new and existing,2027-01-07,https://newestcoupons.com/coupons/australia/
+Australia,40,369,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
+Australia,55,449,new and existing,2027-01-07,https://newestcoupons.com/coupons/australia/
+Australia,50,469,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
+Australia,60,599,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
+Australia,70,699,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
 New Zealand,2,29,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
 New Zealand,3,29,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
 New Zealand,6,59,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
