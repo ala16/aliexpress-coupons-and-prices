@@ -1,7 +1,6 @@
 country,discount_usd,minimum_spend_usd,customers,expires,url
 United States,2,15,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
 United States,3,29,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
-United States,2,29,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-states/
 United States,5,38,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
 United States,6,59,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
 United States,9,65,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-states/
@@ -22,7 +21,6 @@ United States,5,20,first order,2027-01-31,https://newestcoupons.com/coupons/unit
 United States,12,80,first order,2027-01-31,https://newestcoupons.com/coupons/united-states/
 United Kingdom,2,15,new and existing,2027-01-07,https://newestcoupons.com/coupons/united-kingdom/
 United Kingdom,3,29,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-kingdom/
-United Kingdom,2,29,new and existing,2027-01-01,https://newestcoupons.com/coupons/united-kingdom/
 United Kingdom,4,30,new and existing,2027-01-07,https://newestcoupons.com/coupons/united-kingdom/
 United Kingdom,6,59,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-kingdom/
 United Kingdom,8,65,new and existing,2027-01-07,https://newestcoupons.com/coupons/united-kingdom/
@@ -40,7 +38,6 @@ United Kingdom,60,599,new and existing,2027-01-31,https://newestcoupons.com/coup
 United Kingdom,70,699,new and existing,2027-01-31,https://newestcoupons.com/coupons/united-kingdom/
 Canada,2,15,new and existing,2027-01-07,https://newestcoupons.com/coupons/canada/
 Canada,3,29,new and existing,2027-01-31,https://newestcoupons.com/coupons/canada/
-Canada,2,29,new and existing,2027-01-01,https://newestcoupons.com/coupons/canada/
 Canada,4,30,new and existing,2027-01-07,https://newestcoupons.com/coupons/canada/
 Canada,6,59,new and existing,2027-01-31,https://newestcoupons.com/coupons/canada/
 Canada,8,65,new and existing,2027-01-07,https://newestcoupons.com/coupons/canada/
@@ -58,7 +55,6 @@ Canada,60,599,new and existing,2027-01-31,https://newestcoupons.com/coupons/cana
 Canada,70,699,new and existing,2027-01-31,https://newestcoupons.com/coupons/canada/
 Australia,2,15,new and existing,2027-01-07,https://newestcoupons.com/coupons/australia/
 Australia,3,29,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
-Australia,2,29,new and existing,2027-01-01,https://newestcoupons.com/coupons/australia/
 Australia,4,30,new and existing,2027-01-07,https://newestcoupons.com/coupons/australia/
 Australia,6,59,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
 Australia,8,65,new and existing,2027-01-07,https://newestcoupons.com/coupons/australia/
@@ -74,14 +70,3 @@ Australia,55,449,new and existing,2027-01-07,https://newestcoupons.com/coupons/a
 Australia,50,469,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
 Australia,60,599,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
 Australia,70,699,new and existing,2027-01-31,https://newestcoupons.com/coupons/australia/
-New Zealand,2,29,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
-New Zealand,3,29,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
-New Zealand,6,59,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
-New Zealand,9,89,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
-New Zealand,16,149,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
-New Zealand,23,199,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
-New Zealand,30,269,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
-New Zealand,40,369,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
-New Zealand,50,469,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
-New Zealand,60,599,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
-New Zealand,70,699,new and existing,2027-01-01,https://newestcoupons.com/coupons/new-zealand/
